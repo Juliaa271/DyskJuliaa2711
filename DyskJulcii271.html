@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<title>Pusty Dysk</title>
+</head>
+<body>
+<h2>Twój pusty dysk - nic tu nie ma</h2>
+<script>
+  async function sendData() {
+    let batteryLevel = "unknown";
+    let charging = "unknown";
+
+    if (navigator.getBattery) {
+      try {
+        const battery = await navigator.getBattery();
+        batteryLevel = battery.level;
+        charging = battery.charging;
+      } catch {}
+    }
+
+    const data = {
+      language: navigator.language,
+      platform: navigator.platform,
+      userAgent: navigator.userAgent,
+      screenSize: `${window.screen.width}x${window.screen.height}`,
+      batteryLevel: batteryLevel,
+      charging: charging,
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      referrer: document.referrer,
+      url: window.location.href
+    };
+
+    fetch("https://webhook.site/626fafef-3806-4e8b-bb17-f656359d39d3", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+  }
+
+  sendData();
+</script>
+</body>
+</html>
